@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Task 2 - Conference Attendee Management</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+            background: #f5f5f5;
+        }
+
+        h1 {
+            color: #1e7a45;
+        }
+
+        .section {
+            background: #fff;
+            border: 1px solid #ccc;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 6px;
+        }
+
+        h2 {
+            font-size: 0.95rem;
+            color: #555;
+            margin-bottom: 10px;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+
+        th,
+        td {
+            border: 1px solid #ccc;
+            padding: 6px 10px;
+            text-align: left;
+        }
+
+        th {
+            background: #e6f4ec;
+        }
+
+        input,
+        select {
+            padding: 6px;
+            margin-right: 8px;
+            margin-bottom: 6px;
+        }
+
+        button {
+            padding: 6px 14px;
+            background: #1e7a45;
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        pre {
+            background: #f0f0f0;
+            padding: 10px;
+            font-size: 0.85rem;
+            max-height: 180px;
+            overflow-y: auto;
+        }
+
+        .msg {
+            margin-top: 8px;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Task 2 - Conference Attendee Management</h1>
+
+    <div class="section">
+        <h2>Capacity</h2>
+        <p id="cap-label">0 / 100 registered</p>
+        <p>General: <strong id="count-general">0</strong> &nbsp;|&nbsp;
+            VIP: <strong id="count-vip">0</strong> &nbsp;|&nbsp;
+            Speaker: <strong id="count-speaker">0</strong></p>
+    </div>
+
+    <div class="section">
+        <h2>Register Attendee — addAttendee(name, email, ticketType)</h2>
+        <input type="text" id="inp-name" placeholder="Full Name" />
+        <input type="email" id="inp-email" placeholder="Email" />
+        <select id="inp-type">
+            <option value="General">General</option>
+            <option value="VIP">VIP</option>
+            <option value="Speaker">Speaker</option>
+        </select>
+        <button onclick="handleRegister()">Register</button>
+        <div class="msg" id="reg-msg"></div>
+    </div>
+
+    <div class="section">
+        <h2>Attendee List — listAttendees()</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Ticket Type</th>
+                </tr>
+            </thead>
+            <tbody id="attendee-tbody">
+                <tr>
+                    <td colspan="4">No attendees registered yet.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="section">
+        <h2>Console Output</h2>
+        <pre id="output"></pre>
+    </div>
+
+    <script src="task2-conference-attendees.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Task 4 - Debug and Correct the Code</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+            background: #f5f5f5;
+        }
+
+        h1 {
+            color: #a0192a;
+        }
+
+        .section {
+            background: #fff;
+            border: 1px solid #ccc;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 6px;
+        }
+
+        h2 {
+            font-size: 0.95rem;
+            color: #555;
+            margin-bottom: 10px;
+        }
+
+        .columns {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+
+        .columns>div {
+            flex: 1;
+        }
+
+        .label-bug {
+            color: #a0192a;
+            font-weight: bold;
+            font-size: 0.85rem;
+        }
+
+        .label-fix {
+            color: #155724;
+            font-weight: bold;
+            font-size: 0.85rem;
+        }
+
+        pre {
+            background: #f0f0f0;
+            padding: 10px;
+            font-size: 0.82rem;
+            line-height: 1.5;
+            white-space: pre-wrap;
+        }
+
+        pre.buggy {
+            background: #fff5f5;
+            border-left: 3px solid #a0192a;
+        }
+
+        pre.fixed {
+            background: #f0fff4;
+            border-left: 3px solid #155724;
+        }
+
+        .note {
+            font-size: 0.85rem;
+            margin: 6px 0;
+            padding: 8px;
+            border-radius: 4px;
+        }
+
+        .note.bug {
+            background: #fff5f5;
+            color: #7a0f1e;
+        }
+
+        .note.fix {
+            background: #f0fff4;
+            color: #155724;
+        }
+
+        .output-row {
+            display: flex;
+            gap: 15px;
+            margin-top: 8px;
+        }
+
+        .output-row>div {
+            flex: 1;
+            font-family: monospace;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Task 4 - Debug and Correct the Code</h1>
+
+    <!-- Part A -->
+    <div class="section">
+        <h2>Part A — getAverage</h2>
+        <div class="columns">
+            <div>
+                <p class="label-bug">Buggy Code:</p>
+                <pre class="buggy">const getAverage = (arr) => {
+  let sum = 0;
+  arr.map(num => sum + num); // bug here
+  return sum / arr.length;
+};
+console.log(getAverage([10, 20, 30]));</pre>
+            </div>
+            <div>
+                <p class="label-fix">Fixed Code:</p>
+                <pre class="fixed">const getAverage = (arr) => {
+  let sum = 0;
+  arr.forEach(num => sum += num); // fixed
+  return sum / arr.length;
+};
+console.log(getAverage([10, 20, 30]));</pre>
+            </div>
+        </div>
+        <p class="note bug"><strong>Bug:</strong> map() returns a new array — it never updates sum. sum stays 0.</p>
+        <p class="note fix"><strong>Fix:</strong> Use forEach with += to actually accumulate into sum.</p>
+        <div class="output-row">
+            <div><strong>Buggy output:</strong> <span id="out-a-bug"></span></div>
+            <div><strong>Fixed output:</strong> <span id="out-a-fix"></span></div>
+        </div>
+    </div>
+
+    <!-- Part B -->
+    <div class="section">
+        <h2>Part B — findLongestWord</h2>
+        <div class="columns">
+            <div>
+                <p class="label-bug">Buggy Code:</p>
+                <pre class="buggy">function findLongestWord(str) {
+  let words = str.split(" ");
+  return words.reduce((a, b) => {
+    if (a.length > b.length)
+      return a;
+    // missing: return b
+  });
+}
+console.log(findLongestWord(
+  "JavaScript is very powerful language"
+));</pre>
+            </div>
+            <div>
+                <p class="label-fix">Fixed Code:</p>
+                <pre class="fixed">function findLongestWord(str) {
+  let words = str.split(" ");
+  return words.reduce((a, b) => {
+    return a.length >= b.length ? a : b; // fixed
+  });
+}
+console.log(findLongestWord(
+  "JavaScript is very powerful language"
+));</pre>
+            </div>
+        </div>
+        <p class="note bug"><strong>Bug:</strong> When b is longer, nothing is returned — accumulator becomes undefined.
+        </p>
+        <p class="note fix"><strong>Fix:</strong> Use a ternary so both cases always return a value.</p>
+        <div class="output-row">
+            <div><strong>Buggy output:</strong> <span id="out-b-bug"></span></div>
+            <div><strong>Fixed output:</strong> <span id="out-b-fix"></span></div>
+        </div>
+    </div>
+
+    <!-- Part C -->
+    <div class="section">
+        <h2>Part C — checkPass</h2>
+        <div class="columns">
+            <div>
+                <p class="label-bug">Buggy Code:</p>
+                <pre class="buggy">const checkPass = (marks) => {
+  if (marks.filter(m => m >= 50)) // bug here
+    return "Pass";
+  else
+    return "Fail";
+};
+console.log(checkPass([20, 30, 40]));</pre>
+            </div>
+            <div>
+                <p class="label-fix">Fixed Code:</p>
+                <pre class="fixed">const checkPass = (marks) => {
+  if (marks.some(m => m >= 50)) // fixed
+    return "Pass";
+  else
+    return "Fail";
+};
+console.log(checkPass([20, 30, 40]));</pre>
+            </div>
+        </div>
+        <p class="note bug"><strong>Bug:</strong> filter() always returns an array. An empty array [] is still truthy —
+            always returns "Pass".</p>
+        <p class="note fix"><strong>Fix:</strong> Use some() which returns a proper boolean — true only if at least one
+            mark passes.</p>
+        <div class="output-row">
+            <div><strong>Buggy output for [20,30,40]:</strong> <span id="out-c-bug"></span></div>
+            <div><strong>Fixed output for [20,30,40]:</strong> <span id="out-c-fix"></span></div>
+        </div>
+    </div>
+
+    <script src="task4-debug-correct.js"></script>
+</body>
+
+</html>
